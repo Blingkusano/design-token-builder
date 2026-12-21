@@ -45,6 +45,13 @@ Load this file in full before generating the token preview HTML. It documents th
 
 ## Section: Typography
 
+* **Font family block — first thing in the section, above the weight tabs.** One card per `typography.global.font-family-*` key **present in the token tree** (one card on a default run; iterate the tree, never hardcode `Noto Sans Thai`). Each card shows, top to bottom:
+  * **The family name as a heading** — the resolved `$value` (e.g. `Noto Sans Thai`), set in that family itself at a large size (≈24px) and weight 700, so the name doubles as a specimen.
+  * **The token key** in `--mono` — `typography.global.font-family-noto-sans-thai`.
+  * **A one-line specimen** in that family at the base font size: `กขค ฟหก สวัสดี · Aa Bb Cc · 0123456789` — Thai, Latin and digits, so the reader can see that each script is actually covered.
+  * **The weights in use** as small chips — the resolved `typography.global.font-weight-*` values with their ladder name (`400 Default`, `700 Strong` on a default run), each chip set in its own weight.
+  * **A load-status badge** — after `document.fonts.ready`, run `document.fonts.check('16px "<family>"')`: show `Loaded` when it returns `true`, and `Fallback in use — <family> did not load` when it returns `false`. Without this the name can say `Noto Sans Thai` while the reader is actually looking at a system font.
+* **Each specimen row also names its family.** Next to the key and weight (`headline-md-strong · 700`), add the family resolved from the token's own `fontFamily` alias (`· Noto Sans Thai`), and set the specimen's `font-family` from that same resolved value plus the fallback stack — never from the shell's `--sans`, so a set with two families shows each one correctly.
 * One top-level tab per semantic weight level in the token set, labelled with the ladder name, thinnest → heaviest (`Lightest`, `Lighter`, `Light`, `Default`, `Strong`, `Stronger`, `Strongest`). On a default run that's exactly two tabs: **Default** and **Strong** — build the tab row from the token names actually present, never from a hardcoded `Regular`/`Bold` pair.
 * Each row's label shows the full semantic key (`headline-md-strong`) with the resolved numeric weight (`700`) beside it, so the ladder name and the real weight are both legible.
 * Within each tab, sections render **Headline** then **Body**, and within each family, steps are ordered **largest → smallest** (via a `rank()` sort function) — i.e. Headline `2xl → xs`, then Body `xl → xs`.
@@ -78,6 +85,7 @@ Load this file in full before generating the token preview HTML. It documents th
 * Sidebar link order matches exactly: Color, Typography, Spacing, Radius, Elevation, Border, Focus ring — with scroll-spy `.active` toggling.
 * Clicking any sidebar link — including the last one, Focus ring — leaves that link `.active` after the scroll settles, and scrolling to the very bottom of the page activates Focus ring on its own. This is the one scroll-spy case that fails silently.
 * Color has its Global/Semantic two-tab structure; Semantic color tables have no extraneous "Semantic Colors" headline.
+* The Typography section opens with one font-family card per `font-family-*` token in the tree, showing the family name (set in that family), the token key, a Thai/Latin/digit specimen, the weights in use, and a `Loaded` / `Fallback in use` badge; every specimen row names its resolved family.
 * Typography's tabs are derived from the weight levels present in the token set (`Default`/`Strong` on a default run) — zero hardcoded `Regular`/`Bold` labels anywhere in the markup or JS.
 * In the `background` table, each role's `primary` swatch is visibly lighter than its `secondary`, and its `-solid` swatch is the darkest of the run.
 * `background.base-plain` renders `#FFFFFF`.

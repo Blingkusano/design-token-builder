@@ -5,9 +5,48 @@ All notable changes to this skill are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.2.0] - 2026-12-18
+
+Adds Change mode, makes the Figma `variables` scope build no pages, and trims duplicated rules from `SKILL.md`. A fresh generation run produces the same token JSON and HTML preview as 3.1.3; scope `full` produces the same Figma file.
+
+### Added
+- **`reference/change-mode.md`:** add, edit or delete tokens in a JSON file or Figma library that already exists, without rerunning Phases 2–5. It asks where (JSON and/or Figma) and what (action, token, value), asks whether to apply the change to the other side too, reads only the affected family's reference file, and delivers only the change with a change-summary table.
+- **`SKILL.md`:** Phase 1 step 1 routes existing-set changes to Change mode; the Don't rule on Phase 2 names the Change mode exception; the update use case is rewritten for Change mode.
+- **`reference/verification-checklist.md`:** Change mode runs the self-check in `change-mode.md` instead of Part 1; new Part 2 check *Text Styles Built*.
+- **Phase 7 — Create Variables and Text Styles (both scopes):** a step before 7a that creates `Global` → `Color` → `Foundation` with scopes set at creation, then one Text Style per `typography.semantic` token. Phase 7 previously had no variable-creation step.
+
+### Changed
+- **Scope `variables`** now creates the variables and Text Styles, hides `Global` (7c) and stops — it no longer builds the Cover, `FOUNDATION` and other pages, which matches the Phase 1 step 4 question. Scope `full` is unchanged.
+- **Phase 7:** 7a and 7b are marked scope `full` only; the subagent reads `figma-page-structure.md` only in scope `full`.
+- **Do list:** the reading rule and the Figma subagent rule name their Change mode exceptions; the delivery-order and reading rules point to Phase 1 step 3 and Phase 4 instead of restating them.
+- **Example 6 and the checklist's example report:** show the Text Style count and the `variables` scope report.
+- **Units (Phase 2c):** the line keeps only the unit rule; platform and HIG/M3 stay in Purpose.
+- **Phase 7 checkpoint:** "Confirm foundations are correct" is replaced by the reference self-checks passing, plus collection and Text Style counts; page list and previews are for scope `full`.
+- **`reference/figma-variable-structure.md`:** scopes and Text Styles are created in Phase 7's Create-variables step (was "Phase 7" / "Phase 7b's Typography page"); its self-check counts Text Styles.
+
+### Removed
+- **Duplicated rules in `SKILL.md`** (each kept once, in Do/Don't or its owning reference file): the repeated delivery order in Phase 1 step 3, the subagent-prompt rule in step 5, the mode/theme/platform rule after question 7, the Tier rules in Phase 5, the three "don't improvise" lines in Phase 7, the page skeleton in 7a (now in `figma-page-structure.md` only), and the closing VERIFICATION section (Do already points to the checklist).
+- **Stale text:** "Tier 1/2/3" in Phase 4 is now "Tier 1/2"; Phase 6 is one line.
+
+## [3.1.3] - 2026-12-17
+
+Metadata only. Token JSON and HTML preview are unchanged from 3.1.2.
+
+### Changed
+- **`SKILL.md` About — Author / Editor:** added Thanathphorn Wiratwisit and Ong-On Faikham.
+
+## [3.1.2] - 2026-12-17
+
+The HTML preview now names the font family. Token JSON is unchanged from 3.1.1.
+
+### Added
+- **`reference/html-preview-structure.md` — font family block:** the Typography section opens with one card per `typography.global.font-family-*` token, showing the family name set in that family, its token key, a Thai/Latin/digit specimen, the weights in use, and a `Loaded` / `Fallback in use` badge from `document.fonts.check()`.
+- **Specimen rows:** each row now shows its resolved family beside the key and weight, and sets its specimen font from the token's own `fontFamily` alias rather than the shell's `--sans`.
+- **`reference/verification-checklist.md`:** new Part 1 check, *Font Family Shown*.
+
 ## [3.1.1] - 2026-11-24
 
-Restructure, plus two output-format rules and a minimum type size. Token values are identical to 3.1.0, except the body sizes at base `14`. This release fixes the skill-md-auditor findings: `SKILL.md` is down from 33,384 to 23,718 characters (24,098 bytes), under the 25,000 limit.
+Restructure, plus two output-format rules. Token values are identical to 3.1.0. This release fixes the skill-md-auditor findings: `SKILL.md` is down from 33,384 to about 22,600 characters, under the 25,000 limit.
 
 ### Added
 - **`reference/intake-rounds.md`:** Phase 2 Rounds 1–3, moved verbatim from `SKILL.md`, plus an example Round 3 card.
@@ -21,9 +60,6 @@ Restructure, plus two output-format rules and a minimum type size. Token values 
 - **`reference/typography.md`:**
   - The multiplier table is "always applied". The old wording referred to the removed visual-scaling question.
   - The even-integer rounding rule and the 14/16/18 scale table now live here.
-  - **Minimum type size `10px`.** At base `14` the body row was `8, 10, 12, 14, 16`, which put `body-xs` at `8px`. It is now `10, 12, 14, 16, 18`, the same as base `16`. Bases `16` and `18` are unchanged. The Even Type Sizes check in `verification-checklist.md` now includes the floor.
-- **`reference/color.md`:** the Status-role `content` note said three of the four roles sit one step darker than the table. The steps were right; the sentence was wrong. `warning`/`success`/`info` match the table, and `error` sits one step lighter.
-- **`SKILL.md` Phase 4:** "Tier 1/2/3 rules" now reads "Tier 1/2 rules".
 - **Secondary and Accent questions:** they use the `แนะนำให้` label from the intake form instead of the old "Suggest options for me".
 - **PART 2 hand-off brief:** now also points the subagent at the Part 2 section of `verification-checklist.md`.
 

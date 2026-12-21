@@ -69,7 +69,7 @@ Set each `Color` variable's Figma **Scopes** property per its element, so the va
 | `focus_ring` | Stroke (`STROKE_COLOR`) |
 | `overlay` | Frame fill, Shape fill (`FRAME_FILL`, `SHAPE_FILL`) |
 
-Set scopes per-variable (or per-group, if the Figma UI allows bulk-selecting a whole element's variables at once) when each variable is created in Phase 7 — don't leave any `Color` variable on the default "All scopes."
+Set scopes per-variable (or per-group, if the Figma UI allows bulk-selecting a whole element's variables at once) when each variable is created in Phase 7's Create-variables step — don't leave any `Color` variable on the default "All scopes."
 
 ## 3. Collection `Foundation`
 
@@ -80,11 +80,11 @@ Single mode, named `Value`. Holds the Tier 2 semantic scale for every family exc
 * `border/[name]` — 4 variables (`sm`/`md`/`lg`/`xl`), each aliasing its `Global` `border/border-[...]` counterpart. Unchanged — `border/md` is still `border-1` (1px).
 * `typography/[semantic-name]/font-family`, `.../font-size`, `.../line-height`, `.../font-weight`, `.../letter-spacing` — a Figma Variable can only hold one scalar, so each `typography.semantic` token becomes a **group of 5 alias variables**, one per property, each aliasing the matching `Global` `typography/*` primitive. **The group name uses the semantic weight ladder**, e.g. `typography/headline-xs-default/*`, `typography/body-md-strong/*` — never `-regular`/`-bold`/`-700`. On a default run that's 22 groups (`headline`×6 + `body`×5, × `default`/`strong`) = 110 variables.
 
-Figma **Text Styles** are still the actual thing designers apply to text — build one per `typography.semantic` token in Phase 7b's Typography page (bind `fontSize` to the `Foundation` variable, or directly to `Global`, either is fine since they hold the same value). **Name each Text Style with the semantic ladder name too** (`headline-xs-default`, `body-lg-strong`), matching the variable group. The `Foundation` typography variables exist so the semantic-level values are also available as bindable variables, not just baked into Text Styles.
+Figma **Text Styles** are still the actual thing designers apply to text — build one per `typography.semantic` token in Phase 7's Create-variables step, right after the `Foundation` typography variables, in both scopes; the Typography page in 7b applies them (bind `fontSize` to the `Foundation` variable, or directly to `Global`, either is fine since they hold the same value). **Name each Text Style with the semantic ladder name too** (`headline-xs-default`, `body-lg-strong`), matching the variable group. The `Foundation` typography variables exist so the semantic-level values are also available as bindable variables, not just baked into Text Styles.
 
 ## Scope mapping for every variable family
 
-Set Figma Scopes per family when each variable is created (the `Color` per-element table above is the colour row of this mapping):
+Set Figma Scopes per family when each variable is created in Phase 7's Create-variables step (the `Color` per-element table above is the colour row of this mapping):
 
 | Structural Token | Targeted Property Node | Required Figma Scope |
 | :--- | :--- | :--- |
@@ -131,6 +131,7 @@ Specifically for a file built by 1.0.0 (or an earlier v08/v09 run): `radius/radi
 * `content/brand-secondary`, `content/brand_secondary-secondary`, `content/accent-secondary` all resolve to step `700`, as in the JSON.
 * `Foundation` `spacing/md` and `radius/md` both resolve to **8**; `radius/full` resolves to `999`; no `radius/radius-full` variable remains anywhere.
 * `Foundation` `spacing/*` has 12 variables and `radius/*` has 12 variables.
+* One Text Style exists per `typography.semantic` token (22 on a default run), in both scopes.
 * Every `Foundation` `typography/*` group and every Text Style is named with the semantic ladder (`-default`/`-strong`/…), and no `Global` `font-weight` variable was renamed away from its numeric key.
 * Every `Color` variable's Scopes are set per the element table above — no variable left on the default "All scopes."
 * Every variable in `Global` is set to **Hidden from publishing**; every variable in `Color` and `Foundation` remains published/visible.

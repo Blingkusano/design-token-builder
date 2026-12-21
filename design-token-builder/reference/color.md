@@ -84,7 +84,7 @@ Directionality differs by element, and this is the part that changed most recent
   | `tertiary` | `500` |
   | `quaternary` | `400` |
 
-  Applies as written to `base`. **Status roles** carry only `primary`/`secondary`: `warning`, `success` and `info` use the table's first two rows as written (`700`/`600`); `error` sits one step lighter (`600`/`500`), because red already reaches AA at a lighter step. `placeholder` = `500`. `disabled-primary`/`disabled-secondary` = `500`/`400`. `white` aliases `{color.global.white}`.
+  Applies as written to `base`. **Status roles** carry only `primary`/`secondary`, and three of the four sit one step darker than the table because their hues are light: `error` `600`/`500`, `warning` `700`/`600`, `success` `700`/`600`, `info` `700`/`600`. `placeholder` = `500`. `disabled-primary`/`disabled-secondary` = `500`/`400`. `white` aliases `{color.global.white}`.
 
   Then **verify numerically** against `background.base-primary` (WCAG AA per `SKILL.md` Phase 3 — 4.5:1 normal text, 3:1 large). The band is a hard floor and ceiling: where a token only reaches AA-large, **record it in the hand-off notes rather than moving it out of the band**.
   * **Fixed-step exception — `brand`, `brand_secondary`, `accent`:** these three roles **never** run the contrast search. They always resolve to these exact steps of their family, in every run:
