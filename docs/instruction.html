@@ -164,27 +164,14 @@
 
   <li class="step">
     <span class="step-key">1.3</span>
-    <h3>เตรียมไฟล์ Figma เปล่า</h3>
-    <p>สร้างไฟล์ Figma Design ใหม่แบบว่างๆ ไว้ 1 ไฟล์ เพื่อให้ Claude เข้าไปสร้าง Variables และหน้า Foundation ให้</p>
-    <table class="nv">
-      <tr><th>ต้องมี</th><th>รายละเอียด</th></tr>
-      <tr><td>ประเภทไฟล์</td><td>Figma Design (URL ขึ้นต้นด้วย <span class="path">/design/</span>)</td></tr>
-      <tr><td>สิทธิ์</td><td>ต้องเป็นสิทธิ์ <strong>แก้ไขได้</strong> ไม่ใช่ view only</td></tr>
-      <tr><td>สถานะ</td><td>ไฟล์เปล่า ไม่มี variable collection เดิมค้างอยู่</td></tr>
-      <tr><td>URL</td><td>ก๊อป URL ของไฟล์เก็บไว้ เดี๋ยว Claude จะขอ</td></tr>
-    </table>
-  </li>
-
-  <li class="step">
-    <span class="step-key">1.4</span>
     <h3>ต่อ Figma connector เข้ากับ Claude</h3>
-    <p>เตรียมไฟล์ Figma อย่างเดียวไม่พอ Claude ต้องมีสิทธิ์เข้าไปเขียนในไฟล์นั้นด้วย ถ้าข้ามขั้นนี้ ทุกอย่างจะทำงานปกติจนถึงตอนสร้าง Variables แล้วค้าง</p>
+    <p>ทำเฉพาะเมื่อจะสร้างลง Figma &mdash; Claude ต้องมีสิทธิ์เข้าไปเขียนในไฟล์ Figma ถ้าข้ามขั้นนี้ ทุกอย่างจะทำงานปกติจนถึงตอนสร้าง Variables แล้วค้าง</p>
     <ol>
       <li>ที่ claude.ai กดรูปโปรไฟล์มุมล่างซ้าย &rarr; <strong>Settings</strong> &rarr; <strong>Connectors</strong></li>
       <li>กด <strong>Browse connectors</strong> แล้วค้นคำว่า <em>Figma</em></li>
       <li>กด <strong>Connect</strong> แล้วอนุญาตสิทธิ์ผ่านหน้า Figma ที่เด้งขึ้นมา</li>
       <li>กลับมาที่แชท เปิด toggle <strong>Figma</strong> ในเมนูเครื่องมือใต้ช่องพิมพ์</li>
-      <li>ทดสอบด้วยการพิมพ์ว่า <em>&ldquo;อ่านไฟล์ Figma นี้ให้หน่อย&rdquo;</em> พร้อมวาง URL ถ้าตอบกลับมาได้คือพร้อมใช้งาน</li>
+      <li>ทดสอบด้วยการพิมพ์ว่า <em>&ldquo;อ่านไฟล์ Figma นี้ให้หน่อย&rdquo;</em> พร้อมวาง URL ของไฟล์ Figma ไฟล์ไหนก็ได้ ถ้าตอบกลับมาได้คือพร้อมใช้งาน</li>
     </ol>
     <div class="note">
       บัญชี Figma ที่ใช้ต่อ connector ต้องเป็นบัญชีที่ <strong>มีสิทธิ์แก้ไขไฟล์นั้นจริง</strong> ต่อด้วยบัญชีที่เห็นไฟล์แบบ view only จะสร้าง Variables ไม่ได้
@@ -192,7 +179,7 @@
   </li>
 
   <li class="step">
-    <span class="step-key">1.5</span>
+    <span class="step-key">1.4</span>
     <h3>เตรียมค่าสีและฟอนต์ของแบรนด์</h3>
     <p>Claude จะถามค่าพวกนี้ในแบบฟอร์มเดียวในขั้นตอนที่ 2.2 และจะไม่เริ่มสร้าง token จนกว่าจะได้ครบ เตรียมไว้ก่อนจะได้ไม่ต้องหยุดไปเปิดไฟล์ brand กลางบทสนทนา</p>
     <table class="nv">
@@ -279,7 +266,7 @@
       <tr><td><span class="path">Y</span> + <span class="path">N</span></td><td>Variables + Text Styles อย่างเดียว</td></tr>
       <tr><td><span class="path">N</span> + <span class="path">N</span></td><td>จบงานที่ไฟล์ JSON กับ preview</td></tr>
     </table>
-    <p style="margin-top:14px">จากนั้น Claude จะขอ URL ของไฟล์ Figma ที่เตรียมไว้จากข้อ 1.3 ทำงานฝั่ง Figma ให้ แล้วสรุปผลจำนวน Variables และ Text Styles &mdash; ถ้าเลือกครบชุดจะได้รายชื่อหน้าและ preview หน้า Cover กับ Color ให้ตรวจด้วย</p>
+    <p style="margin-top:14px">จากนั้น Claude จะขอ URL ของไฟล์ Figma ที่จะให้สร้างลงไป ไม่ต้องเตรียมไว้ก่อน ตอนนี้ค่อยสร้างไฟล์ <strong>Figma Design</strong> ใหม่ (URL ขึ้นต้นด้วย <span class="path">/design/</span>, สิทธิ์แก้ไขได้, ไม่มี variable collection เดิมค้างอยู่) แล้ววาง URL ให้ Claude ทำงานฝั่ง Figma ให้ แล้วสรุปผลจำนวน Variables และ Text Styles &mdash; ถ้าเลือกครบชุดจะได้รายชื่อหน้าและ preview หน้า Cover กับ Color ให้ตรวจด้วย</p>
   </li>
 
   <li class="step">
