@@ -25,38 +25,37 @@
 </head>
 <body>
 <h1>Skill Audit Report: design-token-builder</h1>
-<p class="meta">design-token-builder-3.1.1.zip → SKILL.md · 237/500 lines · 24,100/25,000 chars · 2026-11-24</p>
+<p class="meta">design-token-builder/SKILL.md (3.2.0 · WCAG 2.2) · 221/500 lines · 23,858/25,000 chars · 22 ธ.ค. 2026</p>
 <div class="verdict ready">12/12 — Production-ready</div>
 <table>
   <tr><th>#</th><th>Criterion</th><th>Result</th><th>Reason (evidence)</th></tr>
-  <tr class="pass"><td>1</td><td>Anthropic baseline (frontmatter)</td><td>✅</td><td><code>name</code> เป็น kebab-case และ <code>description</code> บอกครบทั้งว่า skill ทำอะไร และควรใช้เมื่อไร</td></tr>
-  <tr class="pass"><td>2</td><td>Body completeness (role/author/version)</td><td>✅</td><td>ระบุ version 3.1.1, ผู้เขียน และบทบาทครบ (บรรทัด 7–9 และ 12)</td></tr>
-  <tr class="pass"><td>3</td><td>ตัวอย่างผลลัพธ์</td><td>✅</td><td>มีตัวอย่างครบทุกประเภทผลลัพธ์ (บรรทัด 27–62): token (spacing และสี), HTML preview, Figma variables, แบบฟอร์มรอบ 1, สีที่เสนอในรอบ 2, การ์ดรอบ 3, รายงาน Part 2 และ hand-off notes</td></tr>
-  <tr class="pass"><td>4</td><td>รูปแบบผลลัพธ์สม่ำเสมอ</td><td>✅</td><td>JSON และ preview มีโครงที่ล็อกไว้ใน reference และตอนนี้ hand-off notes มีตารางรูปแบบเดียว (บรรทัด 97) ซึ่งตัวอย่างในบรรทัด 58–62 ก็ใช้รูปแบบนี้ ส่วน checkpoint สุดท้ายกำหนดเนื้อหาไว้ 5 อย่าง (บรรทัด 233)</td></tr>
-  <tr class="pass"><td>5</td><td>Do &amp; Don't</td><td>✅</td><td>มีรายการ Do (บรรทัด 64–73) และ Don't (บรรทัด 75–83) ชัดเจน</td></tr>
-  <tr class="pass"><td>6</td><td>ระบุ input</td><td>✅</td><td>ระบุช่องข้อมูลครบ 7 ข้อ และบอกวิธีรับมือเมื่อข้อมูลขาดหรือผิด เช่น base font size ที่ไม่ใช่ 14, 16 หรือ 18 ให้ถามอีกครั้ง</td></tr>
-  <tr class="pass"><td>7</td><td>Use cases ชัดเจน</td><td>✅</td><td>มี use case ที่เป็นรูปธรรม 4 ข้อ (บรรทัด 21–25)</td></tr>
-  <tr class="pass"><td>8</td><td>Workflow ชัดเจน</td><td>✅</td><td>มีลำดับครบตั้งแต่ถามข้อมูล (Phase 1 ข้อ 1, Phase 2) สร้างไฟล์ ส่งไฟล์พร้อม hand-off notes ไปจนถึงงาน Figma และปิดงาน</td></tr>
-  <tr class="pass"><td>9</td><td>Instruction &amp; Action Sequences</td><td>✅</td><td>ขั้นตอนมีลำดับเลขกำกับ และเขียนเป็นคำสั่งที่ทำตามได้ เช่น ปิดงานต้องส่ง 5 อย่างที่ระบุชื่อไว้ ส่วนการกำหนดช่องข้อมูลอยู่ก่อนลิงก์ไปที่รอบต่างๆ แล้ว</td></tr>
-  <tr class="pass"><td>10</td><td>เนื้อหาภาษาอังกฤษเป็นหลัก (ข้อยกเว้นภาษาไทย)</td><td>✅</td><td>คำสั่งเป็นภาษาอังกฤษ ภาษาไทยที่พบเป็นป้ายที่ผู้ใช้เห็นในผลลัพธ์ เช่น <code>แนะนำให้</code>, <code>ไม่มี</code> และ <code>ผ่าน 4.5:1</code> ซึ่งเกณฑ์อนุญาต</td></tr>
-  <tr class="pass"><td>11</td><td>เนื้อหากระชับ</td><td>✅</td><td>ตัดกฎที่ซ้ำ 3 จุดและคำเก่าออกแล้ว ย่อคำอธิบายเหตุผลแล้ว และมีกฎให้ตอบกระชับในบรรทัด 71</td></tr>
-  <tr class="pass"><td>12</td><td>≤ 500 บรรทัด และ ≤ 25,000 ตัวอักษร</td><td>✅</td><td>237 บรรทัด และ 24,100 ตัวอักษร ผ่านทั้งสองเกณฑ์ (เหลือที่ว่างประมาณ 900 ตัวอักษร)</td></tr>
+  <tr class="pass"><td>1</td><td>Anthropic baseline (frontmatter)</td><td>✅</td><td>มี <code>name</code> แบบ kebab-case และ description บอกทั้งว่าทำอะไรและเรียกใช้เมื่อไร ("Use this skill whenever…")</td></tr>
+  <tr class="pass"><td>2</td><td>Role / Author / Version ในเนื้อหา</td><td>✅</td><td>ระบุ Version, Author / Editor และ Role ครบในส่วน About และบทบาทชัดเจนในส่วน Purpose</td></tr>
+  <tr class="pass"><td>3</td><td>ตัวอย่างผลลัพธ์</td><td>✅</td><td>Example Output ครอบคลุม JSON, HTML preview, Figma variables, intake, การ์ด contrast, รายงาน PART 2 และ hand-off notes ส่วนตัวอย่างของ Change mode อยู่ใน <code>reference/change-mode.md</code></td></tr>
+  <tr class="pass"><td>4</td><td>รูปแบบผลลัพธ์สม่ำเสมอ</td><td>✅</td><td>กำหนดรูปแบบตายตัวไว้ทั้งลำดับไฟล์สองไฟล์ ตาราง hand-off notes 6 คอลัมน์ และรายงาน PART 2 และตัวอย่างตรงกับรูปแบบที่กำหนด</td></tr>
+  <tr class="pass"><td>5</td><td>Do &amp; Don't</td><td>✅</td><td>มีรายการ Do 9 ข้อและ Don't 8 ข้อที่บังคับใช้ได้จริง</td></tr>
+  <tr class="pass"><td>6</td><td>ข้อมูลนำเข้า</td><td>✅</td><td>ระบุคำถาม 7 ข้อพร้อมบอกว่าข้อไหนบังคับ ข้อไหนมีค่า default และห้ามเริ่ม generate จนกว่า Phase 2 จะครบ</td></tr>
+  <tr class="pass"><td>7</td><td>Use cases ชัดเจน</td><td>✅</td><td>มี 4 สถานการณ์ที่เจาะจง ได้แก่ สร้างใหม่, ส่งเข้า Figma, Change mode และงานที่ไม่ได้ใช้คำว่า "design token"</td></tr>
+  <tr class="pass"><td>8</td><td>Workflow ครบวงจร</td><td>✅</td><td>Phase 1 ข้อ 1–5 ไล่ตั้งแต่สัมภาษณ์ จนส่งไฟล์และส่งต่อ Figma และมี checkpoint ปิดงานตอนท้าย</td></tr>
+  <tr class="pass"><td>9</td><td>ลำดับคำสั่งและการกระทำ</td><td>✅</td><td>ทุกขั้นมีหมายเลขกำกับ และเขียนเป็นคำสั่งที่ทำได้ทันที เช่น "Read … in full", "Launch one general-purpose subagent"</td></tr>
+  <tr class="pass"><td>10</td><td>เขียนเป็นภาษาอังกฤษเป็นหลัก (ข้อยกเว้นภาษาไทย)</td><td>✅</td><td>คำสั่งทั้งหมดเป็นภาษาอังกฤษ ส่วนคำภาษาไทยเป็นข้อความตัวเลือกที่ผู้ใช้เห็น ซึ่งเกณฑ์อนุญาต</td></tr>
+  <tr class="pass"><td>11</td><td>เนื้อหากระชับ</td><td>✅</td><td>มีกฎให้ตอบกระชับ และไม่มีกฎซ้ำซ้อน หัวข้อ Phase 6 ที่ถูกลบมีเหตุผลระบุไว้ว่าเก็บไว้เพื่อไม่ให้เลขอ้างอิงเลื่อน</td></tr>
+  <tr class="pass"><td>12</td><td>≤ 500 บรรทัด และ ≤ 25,000 ตัวอักษร</td><td>✅</td><td>221 บรรทัด และ 23,858 ตัวอักษร อยู่ในเกณฑ์ทั้งสองข้อ</td></tr>
 </table>
-<h2>สิ่งที่ควรแก้ (เรียงตามลำดับความสำคัญ)</h2>
+<h2>ข้อแนะนำ (เรียงตามความสำคัญ)</h2>
 <ol class="fixes">
-  <li><strong>อัปโหลด zip ทั้งชุด:</strong> เพื่อให้ไฟล์ใน <code>reference/</code> ที่ SKILL.md อ้างถึงมีครบและเป็นฉบับล่าสุด</li>
-  <li><strong>ระวังเรื่องขนาด:</strong> เหลือที่ว่างแค่ประมาณ 900 ตัวอักษร ถ้าเพิ่มกฎครั้งหน้า ให้เขียนไว้ใน <code>reference/</code> แทน SKILL.md</li>
-  <li><strong>เวอร์ชันถัดไป:</strong> ใส่ตัววัดสีที่ใกล้กับที่ตาเห็น (OKLCH + ΔE2000 + OKHSL) ใน <code>intake-rounds.md</code> ตามผลค้นข้อมูลที่คุยกันไว้</li>
+  <li><strong>จำนวนตัวอักษรใกล้เพดาน:</strong> เหลือที่ว่างแค่ 1,142 ตัว ถ้าเวอร์ชันหน้าจะเพิ่มเนื้อหาใน SKILL.md ควรย้ายบางส่วนไปไว้ใน <code>reference/</code> แทน</li>
+  <li><strong>หัวข้อ Phase 6 ที่ถูกลบ:</strong> ถ้ายอมให้เลข Phase เปลี่ยนได้ในเวอร์ชันหลัก ตัดหัวข้อนี้ออกได้</li>
+  <li><strong>ตัวอย่าง Change mode:</strong> ถ้าต้องการให้ SKILL.md สมบูรณ์ในตัวเอง อาจเพิ่มบรรทัดเดียวใน Example Output ที่ชี้ไป <code>reference/change-mode.md</code></li>
 </ol>
-<h2>ตรวจการอ้างอิงไฟล์อื่น (เสริม ไม่นับคะแนน)</h2>
+<h2>ตรวจการอ้างอิงไฟล์อื่น (ไม่นับคะแนน)</h2>
 <ul class="ref-check">
-  <li><strong>reference/intake-rounds.md</strong>: ✅ ไม่ขัดกับ SKILL.md เป็นเนื้อหารอบ 1–3 เดิมที่ย้ายมาแบบไม่แก้คำ หมายเหตุ: คำที่ยังวัดผลไม่ได้ ("smallest visible change" และ "match saturation and lightness") ยังอยู่ในไฟล์นี้ตามที่ตัดสินใจเลื่อนไปทำรอบหน้า</li>
-  <li><strong>reference/verification-checklist.md</strong>: ✅ ข้อตรวจตรงกับ Appendix C เดิมทุกข้อ (เทียบแล้ว)</li>
-  <li><strong>reference/typography.md</strong>: ✅ แก้ปัญหาที่ขัดกันแล้ว ใช้ตารางตัวคูณทุกครั้ง และกฎปัดเลขคู่อยู่ในไฟล์นี้</li>
-  <li><strong>reference/color.md</strong>: ✅ ช่วง 400–700 ของ <code>background.*-solid</code> และการบันทึก hand-off notes สอดคล้องกับรูปแบบใหม่</li>
-  <li><strong>reference/figma-variable-structure.md</strong>: ✅ Color ใช้ขั้นเดียวกับ JSON และตาราง scope ที่ย้ายมาไม่ซ้ำกับ SKILL.md แล้ว</li>
-  <li><strong>reference/figma-page-structure.md</strong>: ✅ หน้า Cover ผูกกับสี Primary ต้นฉบับ ตรงกับข้อมูลที่ส่งไปตอนเริ่มงาน Figma</li>
-  <li><strong>reference/spacing-radius-elevation-borderwidth-focusring.md และ reference/html-preview-structure.md</strong>: ✅ SKILL.md แค่ชี้ไปที่ไฟล์เหล่านี้ ไม่ได้เขียนกฎซ้ำ</li>
+  <li><strong>reference/color.md</strong>: ✅ — อ้างเกณฑ์ "per SKILL.md Phase 3" (4.5:1 / 3:1) โดยไม่ระบุเวอร์ชัน WCAG จึงไม่ขัดกับ 2.2</li>
+  <li><strong>reference/intake-rounds.md</strong>: ✅ — ค่า 4.5:1 / 3:1 และตัวอย่าง 4.47:1 ตรงกับ Phase 3</li>
+  <li><strong>reference/spacing-radius-elevation-borderwidth-focusring.md</strong>: ✅ — ค่า 3:1 ของ focus ring อ้างกลับไปที่ Phase 3 และตรงกัน</li>
+  <li><strong>reference/verification-checklist.md, reference/change-mode.md</strong>: ✅ — อ้างแค่ "WCAG AA" หรือ "contrast check" ไม่มีเลขเวอร์ชัน</li>
+  <li><strong>reference/typography.md, html-preview-structure.md, figma-variable-structure.md, figma-page-structure.md</strong>: ✅ — ครอบคลุมเรื่องที่ไม่ทับกับเรื่อง contrast และ SKILL.md กำหนดไว้แล้วว่าถ้าขัดกัน ให้ยึด reference</li>
+  <li><strong>SOURCES.md</strong>: ✅ — ไม่มีไฟล์ใดใน skill อ้างถึง จึงไม่ถูกโหลดตอนรัน</li>
 </ul>
 </body>
 </html>

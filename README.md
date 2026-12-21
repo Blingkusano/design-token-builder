@@ -14,7 +14,7 @@ Claude Skill ที่สัมภาษณ์ requirement แล้วสร้
 |---|---|
 | [วิธีใช้งาน](https://blingkusano.github.io/design-token-builder/instruction.html) | ขั้นตอนติดตั้งและใช้งานแบบทีละขั้น |
 | [Token preview — sample](https://blingkusano.github.io/design-token-builder/token-preview-sample.html) | หน้า preview ตัวอย่าง (Token Builder Sample) มีการ์ดชื่อฟอนต์ที่หมวด Typography — ชื่อโปรเจกต์ตัวอย่าง ไม่ใช่โปรเจกต์จริง |
-| [Skill audit report](https://blingkusano.github.io/design-token-builder/audit-report.html) | ผลตรวจ SKILL.md เวอร์ชัน 3.1.1 ตามเกณฑ์ 12 ข้อ |
+| [Skill audit report](https://blingkusano.github.io/design-token-builder/audit-report.html) | ผลตรวจ SKILL.md เวอร์ชัน 3.2.0 ตามเกณฑ์ 12 ข้อ (ผ่าน 12/12) |
 
 ## โครงสร้าง repo
 
