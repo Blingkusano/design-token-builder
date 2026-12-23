@@ -112,11 +112,11 @@
 <p class="lede">Skill สำหรับสร้างชุด Design Token ตามมาตรฐาน W3C DTCG พร้อม HTML preview และสร้าง Variables ลง Figma ให้อัตโนมัติ และแก้ชุดที่สร้างไว้แล้วได้ด้วย Change mode</p>
 
 <table class="meta-table">
-  <tr><td>เวอร์ชัน</td><td><span class="path">3.2.0</span> — ใช้เวอร์ชันล่าสุดที่อยู่บน repo เสมอ</td></tr>
-  <tr><td>ผลลัพธ์</td><td>ไฟล์ Token JSON, ไฟล์ HTML preview และ (ถ้าเลือก) Figma Variables + Text Styles หรือไฟล์ style guideline ครบชุดพร้อมหน้า Foundation</td></tr>
+  <tr><td>เวอร์ชัน</td><td><span class="path">4.3.4</span> — ใช้เวอร์ชันล่าสุดที่อยู่บน repo เสมอ</td></tr>
+  <tr><td>ผลลัพธ์</td><td>ไฟล์ Token JSON, ไฟล์ HTML preview และ (ถ้าเลือก) Figma Variables + Text Styles พร้อมหน้า guideline</td></tr>
   <tr><td>ต้องมี</td><td>บัญชี Claude ที่ใช้ Skills ได้ (Free, Pro, Max, Ultra, Team หรือ Enterprise) และเปิด Code execution ไว้ · ถ้าจะสร้างลง Figma ต้องมี Figma connector และไฟล์ Figma ที่แก้ไขได้</td></tr>
   <tr><td>เวลาที่ใช้</td><td>ประมาณ 15–30 นาที</td></tr>
-  <tr><td>ขอบเขต</td><td>1 brand, 1 colour mode, Mobile App (iOS / Android) หยุดที่ Tier 2 &mdash; ไม่มี Dark mode, custom theme, Webview และ component token</td></tr>
+  <tr><td>ขอบเขต</td><td>1 brand, 1 colour mode, Mobile App (iOS / Android) มี token 2 ชั้น (global → semantic) &mdash; ไม่มี Dark mode, custom theme, Webview และ component token</td></tr>
   <tr><td>ตัวอย่างผลลัพธ์</td><td><a href="token-preview-sample.html">เปิดดูตัวอย่าง HTML preview</a> — ชุดตัวอย่าง Token Builder Sample ไม่ใช่โปรเจกต์จริง (มีการ์ดชื่อฟอนต์ที่หมวด Typography)</td></tr>
 </table>
 
@@ -136,9 +136,9 @@
     <table class="nv">
       <tr><th>ไฟล์</th><th>หน้าที่</th></tr>
       <tr><td><span class="path">SKILL.md</span></td><td>ตัวคำสั่งหลัก</td></tr>
-      <tr><td><span class="path">reference/</span></td><td>ไฟล์อ้างอิง 9 ไฟล์ ขาดไม่ได้แม้แต่ไฟล์เดียว: <span class="path">intake-rounds.md</span>, <span class="path">color.md</span>, <span class="path">typography.md</span>, <span class="path">spacing-radius-elevation-borderwidth-focusring.md</span>, <span class="path">html-preview-structure.md</span>, <span class="path">verification-checklist.md</span>, <span class="path">change-mode.md</span>, <span class="path">figma-variable-structure.md</span>, <span class="path">figma-page-structure.md</span></td></tr>
-      <tr><td><span class="path">CHANGELOG.md</span></td><td>ประวัติเวอร์ชัน</td></tr>
-      <tr><td><span class="path">SOURCES.md</span></td><td>แหล่งอ้างอิงของเกณฑ์ที่ใช้ (WCAG 2.2, Apple HIG, Android) ไว้ให้คนอ่าน Skill ไม่ได้อ่านตอนรัน</td></tr>
+      <tr><td><span class="path">scripts/</span></td><td>สคริปต์ที่สร้างและตรวจ token: <span class="path">tokens.js</span>, <span class="path">engine.js</span></td></tr>
+      <tr><td><span class="path">assets/</span></td><td>แบบฟอร์ม, แม่แบบ HTML preview, สคริปต์ Figma และรายชื่อ Google Fonts</td></tr>
+      <tr><td><span class="path">reference/</span></td><td>ไฟล์อ้างอิง 3 ไฟล์: <span class="path">intake.md</span>, <span class="path">change-mode.md</span>, <span class="path">color-rules.md</span></td></tr>
     </table>
     <p style="margin-top:12px">บีบเป็นไฟล์ <span class="path">.zip</span> โดยให้ <strong>โฟลเดอร์ design-token-builder เป็นตัวนอกสุด</strong> ไม่ใช่บีบไฟล์ลอยๆ เข้าไป และชื่อโฟลเดอร์ต้องตรงกับชื่อ skill</p>
   </li>
@@ -181,17 +181,17 @@
   <li class="step">
     <span class="step-key">1.4</span>
     <h3>เตรียมค่าสีและฟอนต์ของแบรนด์</h3>
-    <p>Claude จะถามค่าพวกนี้ในแบบฟอร์มเดียวในขั้นตอนที่ 2.2 และจะไม่เริ่มสร้าง token จนกว่าจะได้ครบ เตรียมไว้ก่อนจะได้ไม่ต้องหยุดไปเปิดไฟล์ brand กลางบทสนทนา</p>
+    <p>Claude จะถามค่าพวกนี้ในแบบฟอร์มที่ขั้นตอน 2.2 และจะไม่เริ่มสร้าง token จนกว่าจะได้ครบ เตรียมไว้ก่อนจะได้ไม่ต้องหยุดไปเปิดไฟล์ brand กลางบทสนทนา</p>
     <table class="nv">
       <tr><th>รายการ</th><th>ต้องเตรียม</th></tr>
-      <tr><td>ชื่อโปรเจกต์</td><td>ใช้ขึ้นหน้า Cover ใน Figma</td></tr>
+      <tr><td>ชื่อโปรเจกต์</td><td>ใช้ในชื่อไฟล์และหน้า Cover ใน Figma</td></tr>
       <tr><td>Primary</td><td>ค่า hex สีหลักของแบรนด์ &mdash; <strong>จำเป็น ไม่มีค่าเริ่มต้นให้</strong></td></tr>
-      <tr><td>Secondary</td><td>ค่า hex, ตอบ <em>แนะนำให้</em> เพื่อให้ Claude เสนอ 3 ตัวเลือก หรือตอบ <em>ไม่มี / None</em> เพื่อไม่สร้างสีชุดนี้</td></tr>
-      <tr><td>Neutral</td><td>ค่า hex &mdash; <strong>จำเป็น</strong> หรือตอบ <em>แนะนำให้</em> (หรือเว้นว่าง) เพื่อให้ Claude เสนอ 3 ตัวเลือก</td></tr>
-      <tr><td>Accent</td><td>ค่า hex, ตอบ <em>แนะนำให้</em> เพื่อให้ Claude เสนอ 3 ชุดพาเลตต์ หรือตอบ <em>ไม่มี / None</em> เพื่อไม่สร้างสีชุดนี้</td></tr>
-      <tr><td>Status 4 สี</td><td>hex ของ Success / Warning / Error / Info &mdash; <strong>จำเป็น</strong> หรือตอบ <em>แนะนำให้</em> เพื่อให้ Claude เสนอ 3 ชุด (ใส่มาบางสี Claude จะเสนอเฉพาะสีที่ขาด)</td></tr>
-      <tr><td>ฟอนต์</td><td>ชื่อ font family ที่แบรนด์ใช้ (ค่าเริ่มต้นคือ Noto Sans Thai)</td></tr>
-      <tr><td>ขนาดฐาน</td><td>เลือก 14, 16 หรือ 18 (ค่าเริ่มต้นคือ 16) ขนาดอื่นทั้งหมดคำนวณจากค่านี้และปัดเป็นเลขคู่</td></tr>
+      <tr><td>Secondary</td><td>ค่า hex, ติ๊ก <em>แนะนำสี</em> เพื่อให้เสนอ 3 ตัวเลือก หรือติ๊ก <em>ไม่ใช้</em> เพื่อไม่สร้างสีชุดนี้</td></tr>
+      <tr><td>Neutral</td><td>ค่า hex &mdash; <strong>จำเป็น</strong> หรือติ๊ก <em>แนะนำสี</em> เพื่อให้เสนอ 3 ตัวเลือก</td></tr>
+      <tr><td>Accent</td><td>ค่า hex, ติ๊ก <em>แนะนำสี</em> เพื่อให้เสนอ 3 ตัวเลือก หรือติ๊ก <em>ไม่ใช้</em> เพื่อไม่สร้างสีชุดนี้</td></tr>
+      <tr><td>Status 4 สี</td><td>hex ของ Success / Warning / Error / Info &mdash; <strong>จำเป็น</strong> ใส่ให้ครบทั้ง 4 สี หรือติ๊ก <em>แนะนำสี</em> เพื่อให้เสนอ 3 ชุด</td></tr>
+      <tr><td>ฟอนต์</td><td>ชื่อฟอนต์จาก Google Fonts หรือแนบไฟล์ฟอนต์ของแบรนด์ (ค่าเริ่มต้นคือ Noto Sans Thai)</td></tr>
+      <tr><td>ขนาดฐาน</td><td>เลือก 14, 16 หรือ 18 (ค่าเริ่มต้นคือ 16) ขนาดอื่นทั้งหมดคำนวณจากค่านี้</td></tr>
     </table>
   </li>
 
@@ -214,30 +214,21 @@
   <li class="step">
     <span class="step-key">2.2</span>
     <h3>ตอบชุดคำถามจาก Claude</h3>
-    <p>Claude จะส่งแบบฟอร์มที่มีคำถามครบ 7 ข้อพร้อมค่าเริ่มต้นมาในครั้งเดียว กรอกแล้วส่งกลับในข้อความเดียว จากนั้นอาจมีอีกไม่เกิน 2 รอบ เฉพาะเมื่อจำเป็น</p>
+    <p>Claude จะเปิดแบบฟอร์มให้กรอกในแชท ไม่เกิน 2 ฟอร์ม</p>
     <table class="nv">
-      <tr><th>ลำดับ</th><th>คำถาม</th></tr>
-      <tr><td>1</td><td>ชื่อโปรเจกต์ (ใช้ขึ้นหน้า Cover ใน Figma)</td></tr>
-      <tr><td>2–6</td><td>ค่าสี: Primary, Secondary, Neutral, Accent และ Status ทั้ง 4 (Success / Warning / Error / Info)</td></tr>
-      <tr><td>7</td><td>ฟอนต์และขนาดฐาน (14 / 16 / 18)</td></tr>
+      <tr><th>ฟอร์ม</th><th>รายละเอียด</th></tr>
+      <tr><td>1 ฟอร์มเริ่มต้น</td><td>ขึ้นทุกครั้ง ถามชื่อโปรเจกต์ สี Primary, Neutral, Secondary, Accent, Status ฟอนต์ และขนาดฐาน (14 / 16 / 18)</td></tr>
+      <tr><td>2 ฟอร์มเลือกสี</td><td>ขึ้นเฉพาะเมื่อติ๊ก <em>แนะนำสี</em> หรือมีสีที่ใส่มาแล้ว contrast ต่ำกว่า 4.5:1 สีที่ไม่ผ่านเลือกได้ว่าจะใช้สีเดิมหรือใช้เฉดใกล้เคียงที่ผ่าน</td></tr>
     </table>
-    <table class="nv" style="margin-top:12px">
-      <tr><th>รอบ</th><th>เกิดขึ้นเมื่อ</th></tr>
-      <tr><td>รอบ 1 แบบฟอร์ม</td><td>ทุกครั้ง</td></tr>
-      <tr><td>รอบ 2 เลือกสีที่แนะนำ</td><td>เฉพาะเมื่อตอบ <em>แนะนำให้</em> ในช่องใดช่องหนึ่ง หรือเว้น Neutral / Status ว่าง Claude จะแสดงเป็นกล่องสีพร้อม hex ให้เลือก และมีตัวเลือก <em>ใส่ hex เอง</em> ทุกกลุ่ม</td></tr>
-      <tr><td>รอบ 3 ตรวจ contrast</td><td>เฉพาะเมื่อมีสีที่ไม่ผ่าน WCAG AA Claude จะเสนอสีที่ผ่าน 4.5:1, สีที่ผ่าน 3:1 หรือใช้สีเดิม และให้คุณเลือกเอง</td></tr>
-    </table>
+    <div class="note">ถ้าแชทนั้นเปิดแบบฟอร์มไม่ได้ Claude จะส่งรายการคำถามเป็นข้อความให้ก๊อปไปกรอกแทน</div>
   </li>
 
   <li class="step">
     <span class="step-key">2.3</span>
     <h3>ตรวจสอบ HTML preview</h3>
-    <p>Claude จะส่งไฟล์ HTML preview พร้อมไฟล์ Token JSON และตาราง hand-off notes (คู่สีที่ต้องระวัง) มาให้ เปิดไฟล์ preview แล้วไล่ดูให้ครบทุกหมวด &mdash; Color, Typography, Spacing, Radius, Elevation, Border และ Focus ring ที่หมวด Typography จะมีการ์ดบอกชื่อฟอนต์ ถ้าขึ้น <em>Fallback in use</em> แปลว่าเครื่องโหลดฟอนต์นั้นไม่ได้</p>
-    <p><strong>ถ้าต้องการแก้:</strong> พิมพ์สั่งแก้ได้เลยในแชทเดิม Claude จะแก้เฉพาะ token ที่สั่ง แล้วส่ง JSON กับ preview ใหม่พร้อมตารางสรุปการเปลี่ยนแปลง เช่น</p>
+    <p>Claude จะส่งไฟล์ HTML preview พร้อมไฟล์ Token JSON และตาราง hand-off notes (คู่สีที่ต้องระวัง) มาให้ ชื่อไฟล์มีเลขเวอร์ชัน เช่น <span class="path">pay-app-v1.0.0-tokens.json</span> เปิดไฟล์ preview แล้วไล่ดูให้ครบทุกหมวด &mdash; Color, Typography, Spacing, Radius, Elevation, Border และ Focus ring ที่หมวด Typography จะมีการ์ดบอกชื่อฟอนต์ ถ้าขึ้น <em>Fallback in use</em> แปลว่าเครื่องโหลดฟอนต์นั้นไม่ได้</p>
+    <p><strong>ถ้าต้องการแก้:</strong> พิมพ์สั่งแก้ได้เลยในแชทเดิม Claude จะแก้เฉพาะ token ที่สั่ง แล้วส่ง JSON กับ preview เวอร์ชันใหม่พร้อม <span class="path">changelog.md</span> เช่น</p>
     <div class="prompt"><span class="cue">&rsaquo;</span> เปลี่ยนสี Primary เป็น #1B44BA แล้วออก preview ใหม่</div>
-    <div class="note" style="margin-top:16px">
-      <strong>บางค่าล็อกไว้ตามมาตรฐานของ skill</strong> เช่น <span class="path">spacing.semantic.md</span> และ <span class="path">radius.semantic.md</span> = 8px หรือ step ของสี <span class="path">content.brand-*</span> ถ้าสั่งแก้ค่าเหล่านี้ Claude จะแจ้งและเสนอทางที่ทำได้แทน เช่น เปลี่ยนค่าสีต้นทางแทนการย้าย step
-    </div>
     <div class="note">
       <strong>(Optional) เก็บ Token JSON ไว้ส่ง developer</strong><br>
       ถ้าต้องการส่งต่อให้ทีม developer เอาไปใช้ ให้ดาวน์โหลดไฟล์ Token JSON เก็บไว้ด้วย ไฟล์นี้คือของที่เอาไปต่อกับโค้ดได้จริง ส่วน HTML preview มีไว้ตรวจด้วยตาเท่านั้น
@@ -246,38 +237,29 @@
 
   <li class="step">
     <span class="step-key">2.4</span>
-    <h3>ตอบ Y/N เพื่อสร้างลง Figma</h3>
-    <p>เมื่อตรวจ preview เรียบร้อยแล้ว <strong>ไม่ต้องพิมพ์คำสั่งอะไรเพิ่ม</strong> Claude จะถามเองเป็นคำถาม Y/N ให้ตอบตามที่ต้องการ</p>
-    <p>คำถามมี <strong>สองส่วน ถามพร้อมกันในครั้งเดียว</strong> เพราะงานฝั่ง Figma ทำรวดเดียวจบ ต้องรู้ขอบเขตก่อนเริ่ม</p>
+    <h3>เลือกสิ่งที่จะสร้างลง Figma</h3>
+    <p>หลังส่งไฟล์แล้ว Claude จะถามเองว่าจะสร้างอะไรใน Figma ให้เลือก 1 ข้อ</p>
     <table class="nv">
-      <tr><th>คำถาม</th><th>ตอบ Y แล้วได้อะไร</th></tr>
-      <tr>
-        <td><em>&ldquo;Create variables to Figma? (Y/N)&rdquo;</em></td>
-        <td>สร้าง Variables ทั้ง 3 collection (<span class="path">Global</span> / <span class="path">Color</span> / <span class="path">Foundation</span>) และ Text Styles (22 styles ในค่าเริ่มต้น) แล้วซ่อน <span class="path">Global</span> จากการ publish &mdash; <strong>ไม่สร้างหน้า</strong> Cover / Foundation</td>
-      </tr>
-      <tr>
-        <td><em>&ldquo;Also build the full style guideline file (Cover + Foundation pages + final QA)? (Y/N)&rdquo;</em></td>
-        <td>สร้างหน้า Cover, FOUNDATION 6 หน้า, Utilities และ Changelog เพิ่ม แล้วทำ QA รอบสุดท้าย (ตรวจชื่อซ้ำ ตรวจว่าไม่มีค่า hardcode) โดยไม่หยุดถามซ้ำกลางทาง</td>
-      </tr>
+      <tr><th>ตัวเลือก</th><th>ผลลัพธ์</th></tr>
+      <tr><td>1 Variables only</td><td>Variables 3 collection (<span class="path">Global</span> / <span class="path">Color</span> / <span class="path">Foundation</span>) และ Text Styles ไม่สร้างหน้า</td></tr>
+      <tr><td>2 Variables + guideline pages</td><td>ทุกอย่างในข้อ 1 และหน้า guideline 7 หน้า: Cover, Color, Typography, Spacing, Radius, Shadow, Focus ring</td></tr>
+      <tr><td>3 Nothing in Figma</td><td>จบงานที่ไฟล์ JSON กับ preview</td></tr>
     </table>
-    <table class="nv" style="margin-top:12px">
-      <tr><th>คำตอบ</th><th>ผลลัพธ์</th></tr>
-      <tr><td><span class="path">Y</span> + <span class="path">Y</span></td><td>ไฟล์ style guideline ครบชุด</td></tr>
-      <tr><td><span class="path">Y</span> + <span class="path">N</span></td><td>Variables + Text Styles อย่างเดียว</td></tr>
-      <tr><td><span class="path">N</span> + <span class="path">N</span></td><td>จบงานที่ไฟล์ JSON กับ preview</td></tr>
-    </table>
-    <p style="margin-top:14px">จากนั้น Claude จะขอ URL ของไฟล์ Figma ที่จะให้สร้างลงไป ไม่ต้องเตรียมไว้ก่อน ตอนนี้ค่อยสร้างไฟล์ <strong>Figma Design</strong> ใหม่ (URL ขึ้นต้นด้วย <span class="path">/design/</span>, สิทธิ์แก้ไขได้, ไม่มี variable collection เดิมค้างอยู่) แล้ววาง URL ให้ Claude ทำงานฝั่ง Figma ให้ แล้วสรุปผลจำนวน Variables และ Text Styles &mdash; ถ้าเลือกครบชุดจะได้รายชื่อหน้าและ preview หน้า Cover กับ Color ให้ตรวจด้วย</p>
+    <p style="margin-top:14px">ถ้าเลือกข้อ 1 หรือ 2 ให้ส่ง URL ของไฟล์ <strong>Figma Design</strong> ที่แก้ไขได้ ไม่ต้องเตรียมไว้ก่อน สร้างไฟล์เปล่าตอนนี้ได้เลย</p>
+    <div class="note">
+      <strong>ถ้าไฟล์ Figma มีของอยู่แล้ว:</strong> Claude จะบอกว่ามีอะไรในไฟล์และถามก่อนเขียนทับทุกครั้ง ปลอดภัยที่สุดคือใช้ไฟล์เปล่า
+    </div>
   </li>
 
   <li class="step">
     <span class="step-key">2.5</span>
     <h3>แก้ชุดที่สร้างไว้แล้ว (Change mode)</h3>
-    <p>ถ้ามีไฟล์ Token JSON หรือไฟล์ Figma ที่ skill นี้สร้างไว้แล้ว และอยากเพิ่ม แก้ หรือลบ token บางตัว ไม่ต้องตอบแบบฟอร์มใหม่ทั้งหมด แนบไฟล์ JSON และ/หรือวาง URL ของไฟล์ Figma แล้วบอกว่าจะเปลี่ยนอะไร</p>
+    <p>ถ้ามีไฟล์ Token JSON ที่ skill นี้สร้างไว้แล้ว และอยากเพิ่ม แก้ หรือลบ token บางตัว ไม่ต้องตอบแบบฟอร์มใหม่ทั้งหมด แนบไฟล์ JSON แล้วบอกว่าจะเปลี่ยนอะไร ถ้าจะแก้ใน Figma ด้วยให้วาง URL มาพร้อมกัน</p>
     <div class="prompt"><span class="cue">&rsaquo;</span> /design-token-builder เพิ่มสี Accent #E64980 ในไฟล์ JSON นี้ และแก้ในไฟล์ Figma นี้ด้วย [URL]</div>
     <ul>
-      <li>ถ้าบอกแค่ฝั่งเดียว Claude จะถามว่าจะแก้อีกฝั่งให้ตรงกันด้วยไหม</li>
-      <li>ก่อนลบ token ที่มีตัวอื่นผูกอยู่ Claude จะถามก่อน และฝั่ง Figma จะบอกจำนวนจุดที่ผูก variable นั้นอยู่</li>
-      <li>ผลลัพธ์คือไฟล์ JSON + preview ใหม่ และ/หรือ Variables ที่แก้ใน Figma พร้อมตาราง Change summary (Action · Token · Old value · New value · Alias · Where)</li>
+      <li>ถ้าไม่ได้บอกว่าจะแก้ Figma ด้วยไหม Claude จะถาม</li>
+      <li>ก่อนลบ token หรือสี Claude จะบอกว่ามีอะไรหายไปด้วยและขอคำยืนยันก่อน</li>
+      <li>ผลลัพธ์คือไฟล์ JSON และ preview เวอร์ชันใหม่ พร้อม <span class="path">changelog.md</span> และ Variables ที่แก้ใน Figma ถ้าเลือกไว้</li>
     </ul>
   </li>
 
