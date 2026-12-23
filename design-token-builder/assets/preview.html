@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>__TITLE__ — design tokens</title>
+__FONT__
+<style>
+:root{--ink:#1b1f24;--dim:#5b6470;--line:#e3e6ea;--soft:#f5f6f8;--on:#1b1f24;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#fff;font:15px/1.5 var(--sans)}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);padding:14px 24px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+header b{font-size:18px}.dim{color:var(--dim)}code,.m{font-family:var(--mono);font-size:12px;overflow-wrap:anywhere}
+.layout{display:flex}#side{position:sticky;top:var(--h,0);height:calc(100vh - var(--h,0px));width:180px;flex:none;padding:20px 12px;border-right:1px solid var(--line);overflow:auto}
+#side a{display:block;padding:7px 12px;border-radius:8px;color:var(--dim);text-decoration:none}#side a.active{background:var(--soft);color:var(--ink);font-weight:700}
+main{flex:1;min-width:0;padding:8px 32px max(120px,100vh);max-width:1120px}section{padding-top:28px;scroll-margin-top:var(--h,0)}h2{font-size:24px;margin:0 0 16px}h3{font-size:17px;margin:28px 0 10px}
+.tabs,.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}button{font:inherit;font-size:14px;padding:6px 14px;border:1px solid var(--line);border-radius:99px;background:#fff;color:var(--ink);cursor:pointer}button[aria-pressed=true]{background:var(--on);color:#fff;border-color:var(--on)}button:focus-visible,a:focus-visible{outline:2px solid #2f6fed;outline-offset:2px}
+.strip{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px}.strip.w{grid-template-columns:repeat(12,minmax(0,1fr))}.chip{height:52px;border-radius:6px;border:1px solid #0000001a}.strip .m{font-size:10.5px;margin-top:4px;line-height:1.35}
+.alpha{background-image:conic-gradient(#ccc 25%,#fff 0 50%,#ccc 0 75%,#fff 0);background-size:12px 12px}.alpha>i{display:block;height:100%;border-radius:5px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:640px}th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:middle}th{color:var(--dim);font-weight:400;font-size:13px}
+.v{display:flex;align-items:center;gap:10px}.sw{width:34px;height:34px;border-radius:7px;border:1px solid #0000001f;flex:none}
+.card{border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:24px}.badge{font-size:12px;padding:2px 10px;border-radius:99px;background:var(--soft);display:inline-block}
+.row{padding:14px 0;border-bottom:1px solid var(--line)}.sim{background:var(--soft);border-radius:12px;padding:32px;min-height:300px;display:flex;align-items:center;justify-content:center;overflow:auto}.gap{display:flex}.gap i{width:56px;height:56px;border-radius:8px;background:var(--p)}
+.vr{display:flex;align-items:center;gap:28px;padding:20px 0;border-bottom:1px solid var(--line)}.demo{width:120px;height:72px;border-radius:10px;background:#fff;flex:none}
+@media(max-width:760px){#side{display:none}main{padding-inline:16px}.strip,.strip.w{grid-template-columns:repeat(6,minmax(0,1fr))}}
+</style></head><body>
+<header><b>__TITLE__</b><span class="dim">Design tokens <span id="ver"></span></span></header>
+<div class="layout"><nav id="side"></nav><main id="app"></main></div>
+<script>
+const T=__TOKENS__,F={};(function w(n,p){if(n&&typeof n=='object'){if('$value'in n)F[p.join('.')]=n;else for(const k in n)if(k[0]!='$')w(n[k],[...p,k])}})(T,[]);
+const R=(v,d=0)=>{if(d>9)return;if(typeof v=='string'){const m=/^\{(.+)\}$/.exec(v);return m?F[m[1]]&&R(F[m[1]].$value,d+1):v}if(v&&typeof v=='object'){const o={};for(const k in v)o[k]=R(v[k],d+1);return o}return v};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),val=t=>R(t.$value),E=Object.entries,desc=t=>esc(t.$description||'');
+const fams=E(T.typography.global).filter(([k])=>k.startsWith('font-family')),stack=f=>`"${String(f).replace(/["\\]/g,'')}",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif`;
+document.documentElement.style.setProperty('--sans',stack(fams[0][1].$value));document.documentElement.style.setProperty('--p',R('{color.semantic.background.brand-solid}')||'#888');
+const x=(T.$extensions||{})['design-token-builder'];if(x)ver.textContent='v'+x.version;
+const app=document.getElementById('app'),S=(id,t,h)=>{const s=document.createElement('section');s.id=id;s.innerHTML=`<h2>${t}</h2>${h}`;app.append(s);side.insertAdjacentHTML('beforeend',`<a href="#${id}">${t}</a>`);return s};
+const tabs=(s,names,draw,start=0,cls='tabs')=>{const b=document.createElement('div'),o=document.createElement('div');b.className=cls;s.append(b,o);names.forEach((n,i)=>{const e=document.createElement('button');e.textContent=n;e.onclick=()=>{[...b.children].forEach(c=>c.setAttribute('aria-pressed',c==e));o.innerHTML=draw(n)};b.append(e);if(i==start)e.click()})};
+tabs(S('color','Color',''),['Global','Semantic'],n=>{if(n=='Semantic')return E(T.color.semantic).map(([el,g])=>`<h3>${el}</h3><div class="tw"><table><tr><th style="width:26%">Name</th><th style="width:40%">Value</th><th>Description</th></tr>${E(g).map(([k,t])=>`<tr><td><code>${k}</code></td><td><div class="v"><span class="sw" style="background:${val(t)}"></span><span class="m">${esc(t.$value)}<br>${val(t)}</span></div></td><td>${desc(t)}</td></tr>`).join('')}</table></div>`).join('');
+const g={};E(T.color.global).forEach(([k,t])=>{const p=/^(white|black)$/.test(k)?'base':k.replace(/-\d+$/,'');(g[p]=g[p]||[]).push([k,t])});return E(g).map(([p,l])=>`<h3>${p}</h3><div class="strip ${/alpha/.test(p)?'w':''}">${l.map(([k,t])=>`<div>${/alpha/.test(p)?`<div class="chip alpha"><i style="background:${val(t)}"></i></div>`:`<div class="chip" style="background:${val(t)}"></div>`}<div class="m">${k}<br><span class="dim">${val(t)}</span></div></div>`).join('')}</div>`).join('')});
+const ty=E(T.typography.semantic),lv=['lightest','lighter','light','default','strong','stronger','strongest'].filter(l=>ty.some(([k])=>k.endsWith('-'+l))),cap=s=>s[0].toUpperCase()+s.slice(1),wt=E(T.typography.global).filter(([k])=>k.startsWith('font-weight')),lvOf=w=>lv.find(l=>ty.some(([k,t])=>k.endsWith('-'+l)&&val(t).fontWeight==w));
+const st=S('typography','Typography',fams.map(([k,t])=>`<div class="card" style="font-family:${esc(stack(t.$value))}"><div style="font-size:24px;font-weight:700">${esc(t.$value)}</div><code>typography.global.${esc(k)}</code><p style="font-size:18px">กขค ฟหก สวัสดี · Aa Bb Cc · 0123456789</p><div class="v">${wt.map(([,w])=>`<span class="badge" style="font-weight:${w.$value}">${w.$value} ${cap(lvOf(w.$value)||'')}</span>`).join('')}<span class="badge" data-f="${esc(t.$value)}">Checking font…</span></div></div>`).join(''));
+tabs(st,lv.map(cap),n=>['headline','body'].map(f=>`<h3>${cap(f)}</h3>`+ty.filter(([k])=>k.startsWith(f+'-')&&k.endsWith('-'+n.toLowerCase())).sort((a,b)=>parseFloat(val(b[1]).fontSize)-parseFloat(val(a[1]).fontSize)).map(([k,t])=>{const v=val(t);return`<div class="row"><div class="m dim">${k} · ${v.fontWeight} · ${v.fontSize} · ${v.lineHeight} · ${esc(v.fontFamily)}</div><div style="font-family:${esc(stack(v.fontFamily))};font-size:${v.fontSize};font-weight:${v.fontWeight};line-height:${v.lineHeight};letter-spacing:${v.letterSpacing}">สวัสดี Design tokens 123</div><div class="dim" style="font-size:13px">${desc(t)}</div></div>`}).join('')).join(''),Math.max(0,lv.indexOf('default')));
+const sim=(id,t,draw)=>{const g=T[id].semantic,k=Object.keys(g);tabs(S(id,t,''),k,n=>`<p><code>${id}.semantic.${n}</code> · ${val(g[n])} · <span class="dim">${desc(g[n])}</span></p><div class="sim">${draw(parseFloat(val(g[n])))}</div>`,Math.max(0,k.indexOf('md')),'pills')};
+sim('spacing','Spacing',v=>`<div class="gap" style="gap:${v}px"><i></i><i></i><i></i></div>`);
+sim('radius','Radius',v=>{const b=Math.min(240,Math.max(96,v*3+40));return`<div style="width:${v>=999?160:b}px;height:${v>=999?56:b}px;border-radius:${v}px;background:var(--p)"></div>`});
+const list=(id,t,g,style)=>S(id,t,E(g).map(([k,o])=>`<div class="vr"><div class="demo" style="${style(val(o))}"></div><div><b>${k}</b><br><span class="m dim">${esc(typeof o.$value=='string'?o.$value:'')} · ${esc(typeof val(o)=='object'?[val(o).offsetX,val(o).offsetY,val(o).blur,val(o).spread,val(o).color].join(' '):val(o))}</span><br>${desc(o)}</div></div>`).join(''));
+list('elevation','Elevation',T.elevation.semantic,v=>`border:1px solid #0000000d;box-shadow:${v.offsetX} ${v.offsetY} ${v.blur} ${v.spread} ${v.color}`);
+list('border','Border',T.border.semantic,v=>`border:${v} solid var(--ink)`);
+list('focus_ring','Focus ring',T.color.semantic.focus_ring,v=>`border:1px solid var(--line);outline:3px solid ${v};outline-offset:2px`);
+document.fonts.ready.then(async()=>{for(const b of document.querySelectorAll('[data-f]')){const f=b.dataset.f;let ok=false;try{ok=(await document.fonts.load(`16px "${f}"`,'กAa')).length>0||document.fonts.check(`16px "${f}"`)&&[...document.fonts].some(x=>x.family.replace(/"/g,'')==f)}catch{}b.textContent=ok?'Loaded':`Fallback in use — ${f} did not load`}});
+const H=document.querySelector('header'),hh=()=>document.documentElement.style.setProperty('--h',H.offsetHeight+'px');hh();addEventListener('resize',hh);
+const L=[...side.children],act=a=>L.forEach(l=>l.classList.toggle('active',l==a));let hold=0;
+const spy=()=>{if(hold)return;if(scrollY<=2)return act(L[0]);if(innerHeight+scrollY>=document.body.scrollHeight-2)return act(L[L.length-1]);let c=L[0];for(const l of L)if(document.querySelector(l.hash).getBoundingClientRect().top<=H.offsetHeight+80)c=l;act(c)};
+L.forEach(l=>l.onclick=e=>{e.preventDefault();act(l);clearTimeout(hold);hold=setTimeout(()=>hold=0,700);document.querySelector(l.hash).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});addEventListener('scroll',spy,{passive:true});spy();
+</script></body></html>

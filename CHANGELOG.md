@@ -5,6 +5,26 @@ All notable changes to this skill are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.3.4] - 2026-12-23
+
+First 4.x version published in this repo. The token set is now built by a bundled script instead of being written by Claude. Versions 4.0.0 to 4.3.3 were not published here.
+
+### Added
+- **`scripts/`:** `tokens.js` builds, checks and changes the token set and writes the Figma code; `engine.js` holds the rules. Runs on Node with no packages.
+- **`assets/`:** the start form, the HTML preview template, the Figma scripts for variables and pages, and the Google Fonts list.
+- **Interview form:** a start form, then a colour form only when suggestions were asked for or a typed colour is below 4.5:1.
+- **Versioned files:** the version is in the preview and JSON file names, and each change also writes a `changelog.md` for the token set.
+- **Figma check before writing:** if the file already has content, the skill lists it and asks before overwriting.
+
+### Changed
+- **Figma question:** one question with three choices (variables only, variables + guideline pages, nothing) replaces the two Y/N questions.
+- **Body line height:** one value for every body size, 1.5 or 1.65 depending on the font.
+- **`reference/`:** 3 files (`intake.md`, `change-mode.md`, `color-rules.md`) instead of 9.
+- **This changelog** moved from the skill folder to the repo root, because the skill package no longer includes it.
+
+### Removed
+- **`SOURCES.md`** and the reference files whose rules now live in the scripts.
+
 ## [3.2.0] - 2026-12-18
 
 Adds Change mode, makes the Figma `variables` scope build no pages, and trims duplicated rules from `SKILL.md`. A fresh generation run produces the same token JSON and HTML preview as 3.1.3; scope `full` produces the same Figma file.

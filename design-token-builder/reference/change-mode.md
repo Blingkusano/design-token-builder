@@ -1,69 +1,48 @@
-# Reference: Change Mode (add / edit / delete tokens)
+# Change an existing token set
 
-Load this file in full when a token set or Figma variable library from this skill already exists and the user wants to **add**, **edit**, or **delete** tokens. Change mode replaces Phases 2–5: don't rerun the interview, don't regenerate the whole token set, and read only the reference files named below.
+Skip the interview. Ask only for what is missing, in one message: the token JSON file, what to change, and whether to update Figma as well.
 
----
-## 1. Ask for what's missing (one message)
+## 1. Write the change
 
-1. **Where** — which JSON file (path or attachment) and/or which Figma file (URL).
-2. **What** — for each token: the action (`add` / `edit` / `delete`), the token or role, and the value (hex, px, weight …) for `add` and `edit`.
+Save `changes.json` with either or both parts:
 
-* Ask only for the fields the user hasn't given. If a field is still missing after that, ask again for that field only. Never guess a value.
-* **Keep both sides in sync:** if the user names only the JSON or only the Figma file, ask once in the same message whether to apply the change to the other one too — and if yes, where it is. If they say no, record "JSON and Figma now differ" in the change summary (section 4).
+```json
+{
+  "inputs": { "primary": "#1A41B2", "accent": "#E64980" },
+  "edits": [
+    { "op": "set", "path": "spacing.semantic.md", "value": "{spacing.global.space-12}" },
+    { "op": "set", "path": "typography.semantic.body-lg-default.fontSize", "value": "{typography.global.font-size-18}" },
+    { "op": "delete", "path": "spacing.global.space-128" }
+  ]
+}
+```
 
-## 2. Read only what the change needs
+- **`inputs`** changes an interview answer and rebuilds what follows from it. It takes the same fields as `config.json`: a colour, `font`, `base`, `weights`. Use it to add Secondary or Accent, or `null` to remove one.
+- **`edits`** changes single tokens. A semantic token always points to a global token. New global steps can be added for spacing, radius, border and font size.
+- Adding a weight can rename existing levels, for example `strong` to `strongest`. Tell the user before running.
+- When Primary changes, Secondary and Status stay as they were. Offer new suggestions for them, and pass on any `Note` the script prints.
+- For a new or changed colour, or when the user wants suggestions, first run step 2 of `reference/intake.md` with that colour, Primary and Neutral, so that a contrast warning is shown before anything is written.
+- **Line heights:** a set made before 4.3.0 keeps its old body line heights (1.4, 1.45, 1.5) through every change. To upgrade, only when the user asks or agrees, add `"lineHeightRule": 2` to `inputs`: all body sizes then use 1.5 or 1.65, depending on the font. This removes unused line-height steps, so it is a major version. Tell the user before running.
+- If the file has no saved answers, `inputs` needs every field of `config.json`; `edits` works as is.
 
-* The reference file for each affected family: `color.md` (colour), `typography.md`, or `spacing-radius-elevation-borderwidth-focusring.md` (spacing, radius, border, elevation, focus ring).
-* `figma-variable-structure.md` when Figma is changed; `figma-page-structure.md` only when the Figma file already has the Foundation pages.
-* Read the existing JSON (or the Figma variables) before writing, so names, aliases, and counts come from the real file.
+## 2. Confirm removals
 
-## 3. Apply the change
+Before deleting a token or a colour, name what goes with it and get a clear yes. If the script says a token is still used, show that list. Add `"cascade": true` only if the user agrees to delete those too.
 
-**Placement** — decide the branch and collection from the family:
+## 3. Run
 
-| Token | JSON | Figma collection |
-|---|---|---|
-| Colour primitive | `color.global` | `Global` (hidden from publishing) |
-| Colour role | `color.semantic.[element]` | `Color` |
-| Spacing / radius / border / typography / elevation | `*.global` + `*.semantic` | `Global` + `Foundation` |
+`node scripts/tokens.js change <tokens.json> changes.json <output folder>`
 
-If the placement is unclear (a primitive only, or a semantic alias too), ask.
+It checks the result, raises the version (removed: major, added: minor, value only: patch), and writes the preview, the JSON and `changelog.md`. The new version is in the preview and JSON file names, for example `pay-app-v1.0.1-tokens.json`; `changelog.md` keeps one name and covers every version. It continues the `changelog.md` next to the old JSON; if that file is elsewhere, add `--changelog <path>`. Use a new output folder so the old JSON stays available.
 
-**Add**
-* Follow the naming convention and the family's closed set — a name the reference file doesn't allow is not added; say why and offer the nearest allowed name. What *can* be added: a Secondary or Accent palette the user had answered *None* to (its ramp plus its roles), a `spacing.global` step when the user's grid explicitly differs, a font family, or a weight level.
-* Adding a weight level re-runs `typography.md`'s ladder table over the whole set, which can rename an existing level (e.g. `strong` → `strongest`) — show the renames before writing.
-* Tier 1 before Tier 2: a new semantic token aliases an existing or newly added `*.global` step, never a literal.
-* A new colour used as text or as a `-solid` fill gets the Round 3 contrast check (`intake-rounds.md`) before it is written.
+## 4. Deliver
 
-**Edit**
-* Editing a `*.global` value changes every semantic token that aliases it — list those tokens to the user and re-run the contrast check on every affected colour pair.
-* A semantic token whose step is fixed in `color.md` (the `background` emphasis steps, `brand`/`brand_secondary`/`accent` content steps, `brand_secondary-solid`) is not repointed — offer to change the primitive value instead.
-* Renaming a token = delete + add; Figma keeps the variable ID only when it is renamed in place, so rename in place where you can.
+Send the new preview, the new JSON and `changelog.md`, without renaming them. Sum up the change in two or three sentences: the new version, what changed, and what the team must do if names were removed. Add the hand-off notes.
 
-**Delete**
-* Before deleting a `*.global` step, list the semantic tokens that alias it and ask whether to delete them too or keep the step.
-* A token in a closed set the schema requires (e.g. `spacing.semantic.md`, a `base` role) breaks the locked schema — warn and ask for confirmation.
-* Deleting Secondary or Accent follows `SKILL.md`'s Optional-palette rule: the whole 11-step ramp and its listed roles go.
-* In Figma, deleting a variable unbinds every node that uses it — report how many nodes are bound and get an explicit yes before deleting.
+## 5. Update Figma
 
-## 4. Deliver only the change
+`node scripts/tokens.js figma <new tokens.json> <folder> --from <old tokens.json>` writes a script with only the changes. Run it as described in `SKILL.md`.
 
-* **JSON:** the updated JSON file plus a regenerated HTML preview (the preview embeds the JSON, so the two must match). Existing tokens stay untouched.
-* **Figma:** only the added, edited, or deleted variables — scopes set per `figma-variable-structure.md`, every `Global` variable hidden. If the file has the Foundation pages, add, update, or remove the matching row per `figma-page-structure.md`. Run Figma changes inline, not through a subagent.
-* **Change summary** — one table: **Action** · **Token** · **Old value** · **New value** · **Alias** · **Where** (JSON / Figma). Add hand-off notes (same format as `SKILL.md` Phase 1 step 3) for any colour pair that now fails WCAG AA.
-
-## 5. Self-check before delivering
-
-* Every changed token follows the naming convention and its family's closed set.
-* Every changed or new semantic token is an alias, and every alias resolves (no alias points at a deleted step).
-* Every changed colour pair passes the contrast check, or is listed in the hand-off notes.
-* Nothing outside the requested change moved — token counts differ only by what was added or deleted.
-* If only one side was changed, the change summary says so.
-
-### Example — change summary
-
-| Action | Token | Old value | New value | Alias | Where |
-|---|---|---|---|---|---|
-| add | `color.global.accent-50` … `accent-950` | — | 11 steps from `#E64980` | — | JSON, Figma |
-| add | `color.semantic.content.accent-primary` … `-quaternary` | — | 4 tokens | `{color.global.accent-600}` … `-400` | JSON, Figma |
-| edit | `color.global.primary-600` | `#1A41B2` | `#1B44BA` | used by `content.brand-primary` (8.02:1 → 7.59:1) | JSON only — JSON and Figma now differ |
+- `waitingForRemove` lists variables that are no longer in the set. Deleting them unbinds every layer that uses them and can't be undone from here. Delete only after a clear yes: set `REMOVE = true` in `1-variables.js` and run it again.
+- If the file has guideline pages, run `2-pages.js` with `ONLY` set to the affected pages. It replaces only the frames it made.
+- If only the JSON or only Figma was updated, say that they now differ.
